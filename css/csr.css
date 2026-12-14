@@ -1,0 +1,261 @@
+/* ==========================================================================
+   csr.css — visual próprio da página Ciência Sobre Rodas
+   Carregado só nesta página, por cima do style.css. Usa as mesmas
+   variáveis (--bg, --cream, --room1..4, etc.) mas com valores
+   diferentes: preto/branco puro, e as cores das salas sempre vivas,
+   iguais em ambos os temas (ao contrário do resto do site, onde o
+   tema claro as suaviza).
+   ========================================================================== */
+
+body.csr-page[data-theme="dark"]{
+  --bg:#000000;
+  --bg-panel:#141414;
+  --bg-panel-2:#1f1f1f;
+  --line: rgba(255,255,255,0.14);
+  --cream:#FFFFFF;
+  --muted:#B5B5B5;
+  --dot: rgba(255,255,255,0.06);
+
+  --room1:#F2790F;
+  --room2:#2E9CE0;
+  --room3:#E8447E;
+  --room4:#6FA84F;
+}
+
+body.csr-page[data-theme="light"]{
+  --bg:#FFFFFF;
+  --bg-panel:#F2F2F2;
+  --bg-panel-2:#E8E8E8;
+  --line: rgba(0,0,0,0.12);
+  --cream:#0A0A0A;
+  --muted:#5C5C5C;
+  --dot: rgba(0,0,0,0.05);
+
+  --room1:#F2790F;
+  --room2:#2E9CE0;
+  --room3:#E8447E;
+  --room4:#6FA84F;
+}
+
+/* HEADLINE GRANDE COM EFEITO ODÓMETRO */
+.csr-hero{padding:36px 0 70px; position:relative;}
+.csr-hero .wrap{position:relative; z-index:2;}
+
+/* Camada decorativa da página toda — textura de grão + rabiscos
+   científicos. Fixa (não se move com o scroll): fica como um
+   "papel de fundo" constante, atrás de tudo. Vem logo a seguir à
+   abertura do <body>, por isso o resto do conteúdo (que não tem
+   position definido) pinta-se naturalmente por cima, sem precisar
+   de z-index extra em mais nada — os painéis com fundo sólido
+   (var(--bg-panel), etc.) tapam-na onde já têm cor própria. */
+.csr-page-textura, .csr-page-rabiscos{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+}
+.csr-page-textura{
+  background-image:url("../img/textura-grao.svg");
+  background-repeat:repeat;
+  opacity:0.16;
+  mix-blend-mode:screen;
+}
+.csr-page-rabiscos svg{width:100%; height:100%; display:block;}
+.csr-page-rabiscos .rabisco{opacity:0.14;}
+.csr-page-rabiscos .rabisco-1{color:var(--room1);}
+.csr-page-rabiscos .rabisco-2{color:var(--room2);}
+.csr-page-rabiscos .rabisco-3{color:var(--room3);}
+.csr-page-rabiscos .rabisco-4{color:var(--room4);}
+@media(max-width:700px){
+  .csr-page-rabiscos{opacity:0.6;}
+}
+.csr-headline-wrap{margin-bottom:22px;}
+.csr-headline{
+  font-family:var(--font-d);
+  font-weight:700;
+  font-size:clamp(40px, 8vw, 84px);
+  line-height:0.98;
+  letter-spacing:-0.01em;
+  text-transform:uppercase;
+  color:var(--cream);
+  display:flex;
+  flex-wrap:wrap;
+}
+.csr-headline .letra{
+  display:inline-block;
+  min-width:0.15em; /* evita "saltos" de largura enquanto as letras giram */
+}
+.csr-headline .letra:nth-child(4n+1){color:var(--room1);}
+.csr-headline .letra:nth-child(4n+2){color:var(--room2);}
+.csr-headline .letra:nth-child(4n+3){color:var(--room3);}
+.csr-headline .letra:nth-child(4n+4){color:var(--room4);}
+.csr-headline .espaco{width:0.3em; display:inline-block;}
+
+.csr-sub{color:var(--muted); font-size:17px; max-width:52ch; margin-bottom:32px; text-align:justify; hyphens:auto;}
+
+/* GRELHA "INSTAGRAM" COM PAGINAÇÃO */
+.csr-carrossel{padding:70px 0;}
+.csr-carrossel-head{margin-bottom:26px;}
+.csr-carrossel-head h2{
+  font-family:var(--font-d); font-weight:700; font-size:clamp(24px,3.4vw,34px);
+  color:var(--cream); margin:0;
+}
+.csr-carrossel-head p{color:var(--muted); font-size:15px; margin:6px 0 0; max-width:52ch; text-align:justify; hyphens:auto;}
+
+.csr-grid{
+  display:grid; grid-template-columns:repeat(6, 1fr); gap:4px;
+}
+@media(max-width:1100px){.csr-grid{grid-template-columns:repeat(4, 1fr);}}
+@media(max-width:700px){.csr-grid{grid-template-columns:repeat(3, 1fr);}}
+@media(max-width:480px){.csr-grid{grid-template-columns:repeat(2, 1fr);}}
+
+.csr-grid-item{
+  position:relative; aspect-ratio:1/1; overflow:hidden;
+  border:2px solid var(--line); padding:0;
+  background:var(--bg-panel); cursor:pointer;
+}
+.csr-grid-item img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform .3s ease;
+}
+.csr-grid-item:hover img{transform:scale(1.05);}
+.csr-grid-play{
+  position:absolute; top:8px; right:8px;
+  width:26px; height:26px; border-radius:50%;
+  background:rgba(0,0,0,0.55); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  pointer-events:none;
+}
+.csr-grid-play svg{width:13px; height:13px;}
+
+/* STORIES — secção própria no topo */
+.csr-stories-topo{padding:22px 0 0;}
+.csr-stories-fila{
+  display:flex; gap:20px; overflow-x:auto; padding-bottom:6px;
+  scrollbar-width:none; cursor:grab; user-select:none;
+}
+.csr-stories-fila::-webkit-scrollbar{display:none;}
+.csr-stories-fila.csr-stories-arrastando{cursor:grabbing;}
+.csr-stories-fila .csr-story-circulo{-webkit-user-drag:none;}
+.csr-story-circulo{
+  flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:8px;
+  width:72px; background:none; border:0; cursor:pointer; font-family:var(--font-m);
+}
+.csr-story-anel{
+  width:62px; height:62px; border-radius:50%; padding:3px;
+  background:conic-gradient(var(--story-room, var(--room1)), var(--room2), var(--room3), var(--room4), var(--story-room, var(--room1)));
+  display:flex; align-items:center; justify-content:center;
+  transition:background .25s ease;
+}
+/* Story já vista por este visitante (guardado em localStorage) —
+   perde o anel colorido, fica cinzenta, tal como o Instagram faz.
+   É por visitante, não altera nada para quem vê o site pela
+   primeira vez ou noutro dispositivo. */
+.csr-story-circulo.vista .csr-story-anel{
+  background:var(--line);
+}
+.csr-story-anel img{
+  width:100%; height:100%; border-radius:50%; object-fit:cover;
+  border:2px solid var(--bg);
+}
+.csr-story-iniciais{
+  width:100%; height:100%; border-radius:50%;
+  border:2px solid var(--bg); background:var(--story-room, var(--room1));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-family:var(--font-d); font-weight:700; font-size:15px;
+}
+.csr-story-nome{
+  font-size:10.5px; color:var(--muted); text-align:center;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:72px;
+}
+
+/* STORIES — viewer em ecrã inteiro */
+.csr-story-overlay{
+  position:fixed; inset:0; background:#000;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; visibility:hidden; z-index:110;
+  transition:opacity .2s ease;
+}
+.csr-story-overlay.aberta{opacity:1; visibility:visible;}
+.csr-story-media{
+  width:100%; height:100%; max-width:480px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; background:#000;
+}
+.csr-story-media img{width:100%; height:100%; object-fit:contain;}
+.csr-story-frame{position:absolute; inset:0; width:100%; height:100%; border:0;}
+.csr-story-topo{
+  position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:100%; max-width:480px; z-index:2;
+  padding:16px 14px 0;
+}
+.csr-story-barras{display:flex; gap:5px;}
+.csr-story-barra{flex:1; height:3px; border-radius:3px; background:rgba(255,255,255,0.28); overflow:hidden;}
+.csr-story-barra-fill{height:100%; width:0%; background:#fff; border-radius:3px;}
+.csr-story-cabecalho{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:12px;
+}
+.csr-story-legenda{color:#fff; font-size:13px; font-family:var(--font-m);}
+.csr-story-controlo{
+  background:none; border:0; color:#fff; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.csr-story-controlo svg{width:22px; height:22px;}
+.csr-story-nav{
+  position:absolute; top:0; height:100%; width:35%; z-index:1;
+  opacity:0; align-items:center;
+}
+.csr-story-nav-esq{left:0; justify-content:flex-start; padding-left:14px;}
+.csr-story-nav-dir{right:0; justify-content:flex-end; padding-right:14px;}
+@media (hover:hover){
+  .csr-story-nav:hover{opacity:1; background:linear-gradient(to right, rgba(0,0,0,0.25), transparent);}
+  .csr-story-nav-dir:hover{background:linear-gradient(to left, rgba(0,0,0,0.25), transparent);}
+}
+
+/* CONTADORES ANIMADOS — secção "Ciência sem paredes" */
+.csr-contadores{
+  display:grid; grid-template-columns:repeat(4, 1fr); gap:28px;
+  margin-top:36px;
+}
+@media(max-width:800px){.csr-contadores{grid-template-columns:repeat(2, 1fr);}}
+.csr-contador{
+  display:flex; flex-direction:column; gap:6px; text-align:center;
+  padding:26px 14px; border:1px solid var(--line); border-radius:14px;
+}
+.csr-contador-num{
+  font-family:var(--font-d); font-weight:700; font-size:38px; line-height:1;
+  background:linear-gradient(120deg, var(--room1), var(--room2), var(--room3), var(--room4));
+  background-size:200% auto; -webkit-background-clip:text; background-clip:text;
+  color:transparent;
+}
+.csr-contador-legenda{font-size:13px; color:var(--muted); font-family:var(--font-m);}
+
+/* MAPA INTERACTIVO */
+.csr-mapa{padding:70px 0;}
+.csr-map-wrap{
+  max-width:560px; margin:0 auto;
+  display:flex; align-items:center; justify-content:center;
+  min-height:320px;
+}
+.csr-map-wrap svg{width:100%; height:auto; display:block;}
+.csr-map-wrap #Angola > path:not(.csr-provincia){display:none;}
+.csr-map-wrap .csr-provincia{
+  cursor:pointer;
+  fill:var(--cream);
+  stroke:var(--bg);
+  stroke-width:1.5;
+  stroke-linejoin:round;
+  transition:fill .18s ease, opacity .18s ease;
+}
+.csr-map-wrap .csr-provincia:hover,
+.csr-map-wrap .csr-provincia:focus-visible{
+  fill:var(--accent);
+  outline:none;
+}
+.csr-map-wrap .csr-provincia-vazia{opacity:0.35;}
+.csr-map-wrap .csr-provincia-vazia:hover,
+.csr-map-wrap .csr-provincia-vazia:focus-visible{opacity:0.6;}
+.csr-map-loading{color:var(--muted); font-family:var(--font-m); font-size:13px; padding:60px 0;}
+
+.csr-map-credito{
+  text-align:center; margin-top:16px; font-size:12px; color:var(--muted); font-family:var(--font-m);
+}
+.csr-map-credito a{color:var(--muted); text-decoration:underline;}

@@ -1,0 +1,124 @@
+<!--
+  rabiscos-cientificos.svg
+
+  Camada decorativa fixa, por trás de toda a página Ciência Sobre
+  Rodas — não se move com o scroll, fica como um "papel de fundo"
+  constante. Ícones e fórmulas populares da ciência, desenhados à
+  mão (traço simples, tipo caderno de apontamentos). Cada grupo usa
+  "currentColor", para o CSS pintar cada um com uma das 4 cores das
+  salas (classes .rabisco-1 a .rabisco-4).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Átomo -->
+    <g class="rabisco rabisco-1" transform="translate(110,110) rotate(-8)">
+      <circle cx="0" cy="0" r="4" fill="currentColor" stroke="none"/>
+      <ellipse rx="46" ry="18"/>
+      <ellipse rx="46" ry="18" transform="rotate(60)"/>
+      <ellipse rx="46" ry="18" transform="rotate(120)"/>
+    </g>
+
+    <!-- Hélice de ADN -->
+    <g class="rabisco rabisco-2" transform="translate(1460,140) rotate(6)">
+      <path d="M-14 -60 C 14 -40, -14 -20, 14 0 C -14 20, 14 40, -14 60"/>
+      <path d="M14 -60 C -14 -40, 14 -20, -14 0 C 14 20, -14 40, 14 60"/>
+      <path d="M-14 -60 L14 -60 M-11 -35 L11 -35 M-11 -12 L11 -12 M-11 12 L11 12 M-11 35 L11 35 M-14 60 L14 60"/>
+    </g>
+
+    <!-- Engrenagem -->
+    <g class="rabisco rabisco-3" transform="translate(150,780) rotate(10)">
+      <circle r="26"/>
+      <circle r="9"/>
+      <path d="M0 -34 L0 -26 M0 26 L0 34 M-34 0 L-26 0 M26 0 L34 0
+               M-24 -24 L-18 -18 M18 18 L24 24 M-24 24 L-18 18 M18 -18 L24 -24"/>
+    </g>
+
+    <!-- Raio -->
+    <g class="rabisco rabisco-4" transform="translate(1500,800) rotate(-6)">
+      <path d="M8 -46 L-24 6 L-2 6 L-10 46 L26 -8 L4 -8 Z" fill="currentColor" stroke="none" opacity="0.9"/>
+    </g>
+
+    <!-- Proveta -->
+    <g class="rabisco rabisco-1" transform="translate(760,70) rotate(-4)">
+      <path d="M-14 -40 L-14 10 L-26 46 A14 14 0 0 0 -12 62 L12 62 A14 14 0 0 0 26 46 L14 10 L14 -40"/>
+      <path d="M-18 -40 L18 -40"/>
+      <path d="M-20 30 L20 30" opacity="0.7"/>
+    </g>
+
+    <!-- Fórmula: E = mc² -->
+    <g class="rabisco rabisco-2" transform="translate(440,830) rotate(3)" font-family="Space Grotesk, sans-serif" stroke="none" fill="currentColor">
+      <text x="0" y="0" font-size="34" font-weight="700">E=mc²</text>
+    </g>
+
+    <!-- Molécula (bolinhas ligadas) -->
+    <g class="rabisco rabisco-3" transform="translate(1250,420) rotate(-10)">
+      <circle cx="0" cy="0" r="7"/>
+      <circle cx="34" cy="-20" r="7"/>
+      <circle cx="34" cy="24" r="7"/>
+      <circle cx="-34" cy="14" r="5"/>
+      <path d="M0 0 L34 -20 M0 0 L34 24 M0 0 L-34 14"/>
+    </g>
+
+    <!-- Pi -->
+    <g class="rabisco rabisco-4" transform="translate(60,430) rotate(-5)" font-family="Space Grotesk, sans-serif" stroke="none" fill="currentColor">
+      <text x="0" y="0" font-size="58" font-weight="700">π</text>
+    </g>
+
+    <!-- Infinito -->
+    <g class="rabisco rabisco-1" transform="translate(870,470) rotate(4)">
+      <path d="M-24 0 C -24 -16, -6 -16, 0 0 C 6 16, 24 16, 24 0 C 24 -16, 6 -16, 0 0 C -6 16, -24 16, -24 0 Z"/>
+    </g>
+
+    <!-- Fórmula: F = ma -->
+    <g class="rabisco rabisco-3" transform="translate(1360,650) rotate(-4)" font-family="Space Grotesk, sans-serif" stroke="none" fill="currentColor">
+      <text x="0" y="0" font-size="30" font-weight="700">F=ma</text>
+    </g>
+
+    <!-- Fórmula: H2O -->
+    <g class="rabisco rabisco-2" transform="translate(230,230) rotate(5)" font-family="Space Grotesk, sans-serif" stroke="none" fill="currentColor">
+      <text x="0" y="0" font-size="30" font-weight="700">H₂O</text>
+    </g>
+
+    <!-- Planeta com anel -->
+    <g class="rabisco rabisco-4" transform="translate(660,760) rotate(-12)">
+      <circle r="20"/>
+      <ellipse rx="42" ry="12"/>
+    </g>
+
+    <!-- Lupa -->
+    <g class="rabisco rabisco-1" transform="translate(1560,470) rotate(8)">
+      <circle cx="-6" cy="-6" r="22"/>
+      <path d="M12 12 L34 34"/>
+    </g>
+
+    <!-- Raiz quadrada -->
+    <g class="rabisco rabisco-3" transform="translate(1080,110) rotate(-3)" font-family="Space Grotesk, sans-serif" stroke="none" fill="currentColor">
+      <text x="0" y="0" font-size="34" font-weight="700">√x</text>
+    </g>
+
+    <!-- Compasso -->
+    <g class="rabisco rabisco-2" transform="translate(1170,780) rotate(6)">
+      <path d="M0 -34 L-18 30 M0 -34 L18 30"/>
+      <circle cx="0" cy="-34" r="4" fill="currentColor" stroke="none"/>
+      <path d="M-12 6 L12 6" opacity="0.7"/>
+    </g>
+
+    <!-- Lâmpada (ideia) -->
+    <g class="rabisco rabisco-4" transform="translate(540,380) rotate(-6)">
+      <path d="M-16 -6 A16 16 0 1 1 16 -6 C16 6, 8 8, 6 18 L-6 18 C-8 8, -16 6, -16 -6 Z"/>
+      <path d="M-6 18 L6 18 M-5 24 L5 24"/>
+    </g>
+
+    <!-- Estrela/brilho -->
+    <g class="rabisco rabisco-1" transform="translate(1330,240) rotate(0)" fill="currentColor" stroke="none">
+      <path d="M0 -22 L6 -6 L22 0 L6 6 L0 22 L-6 6 L-22 0 L-6 -6 Z"/>
+    </g>
+
+    <!-- Binário -->
+    <g class="rabisco rabisco-3" transform="translate(60,650) rotate(4)" font-family="'JetBrains Mono', monospace" stroke="none" fill="currentColor">
+      <text x="0" y="0" font-size="22" font-weight="700">01001</text>
+    </g>
+
+  </g>
+</svg>
