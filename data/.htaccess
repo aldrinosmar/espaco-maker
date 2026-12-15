@@ -1,0 +1,6 @@
+# Bloqueia qualquer acesso directo a esta pasta a partir do navegador.
+# Os ficheiros aqui dentro (publicacoes.json, utilizadores.json) só podem
+# ser lidos pelo próprio PHP do site — nunca por alguém a visitar
+# "seusite.com/data/utilizadores.json" directamente.
+
+Require all denied
