@@ -3,3 +3,4 @@ Thumbs.db
 data/utilizadores.json
 uploads/*
 !uploads/.gitkeep
+!uploads/.htaccess
