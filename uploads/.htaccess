@@ -1,0 +1,8 @@
+# Impede que qualquer ficheiro dentro de uploads/ seja executado como PHP.
+# Isto é importante por segurança: se alguém conseguisse carregar um
+# ficheiro disfarçado (ex: "foto.jpg.php"), esta regra impede que o
+# servidor o corra como código — só o pode servir como ficheiro normal.
+
+<FilesMatch "\.(php|phtml|php\d)$">
+  Require all denied
+</FilesMatch>
